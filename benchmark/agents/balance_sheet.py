@@ -98,7 +98,7 @@ class BalanceSheet:
         if "labor" in self.assets:
             my_labor = self.assets["labor"]
             my_labor.c_quantity += labor.c_quantity
-            my_labor.c_price += (my_labor.c_price + labor.c_price)/2
+            my_labor.c_price = (my_labor.c_price + labor.c_price)/2
         else:
             my_labor = Labor()
             my_labor.c_price = labor.c_price
@@ -234,13 +234,14 @@ class BalanceSheet:
             quantity: The amount of money to pay.
 
         Returns:
-            bool: True if the payment was successful, False otherwise.
+            bool: True (the payment is always made).
+
+        The cash may become negative (an overdraft: there are no banks
+        yet), so the money is always transferred and the total money
+        of the economy is kept.
         """
-        if self.have_money(quantity):
-            self.assets["cash"].c_quantity -= quantity
-            return True
-        else:
-            return False        
+        self.assets["cash"].c_quantity -= quantity
+        return True
 
     def receive(self, quantity):
         """
@@ -323,7 +324,7 @@ class BalanceSheet:
         """
         Lp_ct = 0.0
 
-        for loan in self.loans:
+        for loan in self.loans.values():
             Lp_ct += loan.one_term_ammount()
 
         return Lp_ct        
@@ -351,15 +352,9 @@ class BalanceSheet:
         if not isinstance(equipment, CapitalGood):
             raise TypeError("Equipment must be an instance of the CapitalGood class")
         
-        if equipment.c_name in self.capital_stock:
+        if equipment.c_id in self.capital_stock:
             raise NameError("This equipment is already in the capital_stock")
-        else:
-            self.capital_stock[equipment.id] = equipment
-
-        if "capital" in self.assets:
-            self.assets["capital"].l_quantity += equipment
-        else:
-            self.assets["capital"] = CapitalGood(l_quantity=equipment)
+        self.capital_stock[equipment.c_id] = equipment
 
 
     def last_id(self):

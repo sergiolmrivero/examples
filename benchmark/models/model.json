@@ -1,60 +1,98 @@
 {
   "simulation_name": "macro_model",
-  "simulation_parameters": [
-  ],
   "model_name": "macro_model",
-  "schedule": [
-    {
-      "schedule_type": "MixedSchedule",
-      "schedule_name": "MyMxSchd"
+  "simulation_parameters": {},
+  "schedule": {
+    "MyMxSchd": {
+      "schedule_type": "MixedSchedule"
     }
-  ],
-  "spaces": [
-    {
+  },
+  "spaces": {
+    "CG_Market": {
       "space_type": "CGMarket",
-      "space_name": "CG_Market",
-      "action_set": "market_action_set",
-      "action_class": "Market_action_set",
-      "space_variables": {
-        "intensity_of_choice": 0.0,
-        "market_type": "random"
-      }
-    },
-    {
-      "space_type": "LaborMarket",
-      "space_name": "Labor_Market",
-      "action_set": "market_action_set",
-      "action_class": "Market_action_set",
-      "space_variables": {
-        "intensity_of_choice": 0.0,
-        "market_type": "random"
-      }
-    }
-  ],
-  "agents_classes":[
-    "Household",
-    "CGFirm"
-  ],
-  "agents": [
-    {
-      "agent_type": "Household",
-      "agent_prefix": "HH",
-      "agent_spaces": [
-        "Labor_Market",
-        "CG_Market"
-      ],
-      "no_of_agents": 5000,
       "has_observer": true
     },
-    {
+    "Labor_Market": {
+      "space_type": "LaborMarket",
+      "has_observer": true
+    },
+    "Credit_Market": {
+      "space_type": "CreditMarket",
+      "has_observer": true
+    },
+    "KG_Market": {
+      "space_type": "KGMarket",
+      "has_observer": true
+    },
+    "National_Accounts": {
+      "space_type": "NationalAccounts",
+      "has_observer": true
+    }
+  },
+  "agents": {
+    "HH": {
+      "agent_type": "Household",
+      "agent_spaces": {
+        "Labor_Market": true,
+        "CG_Market": true,
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 8000,
+      "has_observer": true
+    },
+    "CG": {
       "agent_type": "CGFirm",
-      "agent_prefix": "CG",
-      "agent_spaces": [
-        "Labor_Market",
-        "CG_Market"
-      ],
+      "agent_spaces": {
+        "Labor_Market": true,
+        "CG_Market": true,
+        "Credit_Market": true,
+        "KG_Market": true,
+        "National_Accounts": true
+      },
       "no_of_agents": 100,
       "has_observer": true
+    },
+    "KG": {
+      "agent_type": "KGFirm",
+      "agent_spaces": {
+        "Labor_Market": true,
+        "KG_Market": true,
+        "CG_Market": true,
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 20,
+      "has_observer": true
+    },
+    "BK": {
+      "agent_type": "Bank",
+      "agent_spaces": {
+        "Credit_Market": true,
+        "CG_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 10,
+      "has_observer": true
+    },
+    "GOV": {
+      "agent_type": "Government",
+      "agent_spaces": {
+        "Labor_Market": true,
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 1,
+      "has_observer": true
+    },
+    "CB": {
+      "agent_type": "CentralBank",
+      "agent_spaces": {
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 1,
+      "has_observer": true
     }
-  ]
+  }
 }
